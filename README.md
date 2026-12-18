@@ -37,3 +37,6 @@ A pipeline deste estágio verifica arquivos e roda abaplint; **ela não substitu
 
 ## Aviso
 Projeto independente de portfólio; não afiliado à SAP ou a empregadores. Nenhuma experiência profissional ABAP é reivindicada por este repositório.
+
+## Instalação
+- [Guia de instalação e verificações locais](docs/instalacao.md)
