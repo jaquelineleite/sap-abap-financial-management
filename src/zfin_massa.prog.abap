@@ -19,6 +19,22 @@ START-OF-SELECTION.
     RETURN.
   ENDIF.
 
+  AUTHORITY-CHECK OBJECT 'S_TABU_NAM'
+    ID 'TABLE' FIELD 'ZFIN_CLIENTE'
+    ID 'ACTVT' FIELD '02'.
+  IF sy-subrc <> 0.
+    WRITE / 'Sem autorizacao para gravar clientes'.
+    RETURN.
+  ENDIF.
+
+  AUTHORITY-CHECK OBJECT 'S_TABU_NAM'
+    ID 'TABLE' FIELD 'ZFIN_CONTA'
+    ID 'ACTVT' FIELD '02'.
+  IF sy-subrc <> 0.
+    WRITE / 'Sem autorizacao para gravar contas'.
+    RETURN.
+  ENDIF.
+
   TRY.
       LOOP AT lt_clientes INTO DATA(ls_cliente).
         SELECT SINGLE cliente_id FROM zfin_cliente
