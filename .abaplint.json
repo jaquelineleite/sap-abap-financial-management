@@ -1,0 +1,13 @@
+{
+  "global": {
+    "files": "/src/**/*.*",
+    "skipGeneratedGatewayClasses": true
+  },
+  "syntax": {
+    "version": "v750",
+    "errorNamespace": "Z"
+  },
+  "rules": {
+    "check_syntax": true
+  }
+}

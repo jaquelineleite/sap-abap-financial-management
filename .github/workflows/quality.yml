@@ -1,0 +1,39 @@
+name: Qualidade inicial
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+      - name: Validar arquivos obrigatórios e documentação
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in README.md .abaplint.json .gitignore docs/arquitetura.md docs/roadmap.md docs/ambiente-sap.md docs/entrevista.md .github/pull_request_template.md; do
+            test -s "$f" || { echo "Arquivo ausente ou vazio: $f"; exit 1; }
+          done
+          python3 -m json.tool .abaplint.json >/dev/null
+          echo "Estrutura básica válida."
+      - name: Análise estática ABAP (abaplint)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -d src ]] || [[ -z "$(find src -type f -name '*.abap' -print -quit)" ]]; then
+            if [[ -d src ]] && [[ -n "$(find src -type f -print -quit)" ]]; then
+              echo "src contém arquivos, mas nenhum código ABAP; revisar estrutura."
+              exit 1
+            fi
+            echo "::notice::Análise ABAP não aplicável: etapa inicial sem código-fonte."
+            exit 0
+          fi
+          npx --yes @abaplint/cli@2.115.5 .abaplint.json

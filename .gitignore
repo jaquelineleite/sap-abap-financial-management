@@ -1,0 +1,21 @@
+# IDE e sistema operacional
+.project
+.settings/
+.metadata/
+.DS_Store
+Thumbs.db
+*.log
+
+# Segredos e arquivos locais
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
+
+# Artefatos gerados
+coverage/
+tmp/
+dist/
+node_modules/
