@@ -22,6 +22,11 @@ CLASS zcl_fin_conta_servico DEFINITION
       RETURNING VALUE(rs_resultado) TYPE ty_resultado
       RAISING cx_sy_open_sql_db.
 
+  PRIVATE SECTION.
+    METHODS mapear_codigo
+      IMPORTING iv_subrc TYPE sy-subrc
+      RETURNING VALUE(rv_codigo) TYPE c LENGTH 1.
+
 ENDCLASS.
 
 CLASS zcl_fin_conta_servico IMPLEMENTATION.
@@ -40,23 +45,28 @@ CLASS zcl_fin_conta_servico IMPLEMENTATION.
         cliente_invalido = 4
         OTHERS = 5.
 
-    CASE sy-subrc.
-      WHEN 0.
-        rs_resultado-codigo = gc_sucesso.
-      WHEN 1.
-        rs_resultado-codigo = gc_conta_invalida.
-      WHEN 2.
-        rs_resultado-codigo = gc_conta_inexistente.
-      WHEN 3.
-        rs_resultado-codigo = gc_conta_inativa.
-      WHEN 4.
-        rs_resultado-codigo = gc_cliente_invalido.
-      WHEN OTHERS.
-        rs_resultado-codigo = gc_falha_desconhecida.
-    ENDCASE.
+    DATA(lv_subrc) = sy-subrc.
+    rs_resultado-codigo = mapear_codigo( lv_subrc ).
 
     IF rs_resultado-codigo <> gc_sucesso.
       CLEAR rs_resultado-cliente_id.
     ENDIF.
+  ENDMETHOD.
+
+  METHOD mapear_codigo.
+    CASE iv_subrc.
+      WHEN 0.
+        rv_codigo = gc_sucesso.
+      WHEN 1.
+        rv_codigo = gc_conta_invalida.
+      WHEN 2.
+        rv_codigo = gc_conta_inexistente.
+      WHEN 3.
+        rv_codigo = gc_conta_inativa.
+      WHEN 4.
+        rv_codigo = gc_cliente_invalido.
+      WHEN OTHERS.
+        rv_codigo = gc_falha_desconhecida.
+    ENDCASE.
   ENDMETHOD.
 ENDCLASS.
