@@ -51,3 +51,8 @@ Se o FM retornar `sy-subrc = 3`, o serviço passa `3` ao mapeador `obter`. Este 
 
 ## Explicação em 60 segundos
 “O PR elimina o mapeamento duplicado entre o serviço ABAP OO e a classe já preparada para ABAP Unit. Mantive o contrato público, o Function Module e o tratamento de erro; agora ambos usam uma única implementação de tradução de códigos. Isso não substitui o SAP por mocks nem comprova testes de integração. O valor é reduzir divergência e preparar o próximo passo com dublês de dependência.”
+
+## Correção do CI — resolução da classe global
+A execução [50372284560](https://github.com/jaquelineleite/sap-abap-financial-management/actions/runs/50372284560) falhou em check_syntax: classe ZCL_FIN_CODIGO_RESULTADO não encontrada na chamada estática do serviço (linha 45). A classe e o CLSNAME existem e coincidem; o glob inclui src. A anomalia estrutural identificada é a presença da classe local FOR TESTING no arquivo principal .clas.abap, em vez do include .clas.testclasses.abap. A hipótese de causa raiz é a resolução incorreta do objeto global pelo parser. A correção separa os sete testes existentes no include convencional e declara WITH_UNIT_TESTS nos metadados, sem duplicar lógica nem desativar check_syntax. A confirmação depende do novo CI. Nenhuma execução SAP realizada.
+
+**Pergunta Tech Lead:** Como corrigir uma classe não encontrada apesar de existir no Git? Verificar checkout, glob, nome, declaração, XML e estrutura de includes antes de alterar a regra de negócio. Validar a hipótese com o pipeline no SHA final.
