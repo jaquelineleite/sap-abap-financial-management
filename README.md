@@ -25,7 +25,7 @@ Praticar lógica ABAP, Open SQL, relatórios, ALV, Function Modules, BAPIs, Debu
 A pipeline deste estágio verifica arquivos e roda abaplint; **ela não substitui compilação, ATC ou ABAP Unit em ambiente SAP**. A compatibilidade entre ABAP clássico e ABAP Cloud será validada antes de desenvolver interfaces específicas.
 
 ## Próxima entrega
-**Etapa final:** revisão de release e preparação da demonstração.
+**Próxima etapa:** auditoria e correções incrementais antes do release.
 
 ## Documentação
 - [Arquitetura](docs/arquitetura.md)
@@ -33,6 +33,7 @@ A pipeline deste estágio verifica arquivos e roda abaplint; **ela não substitu
 - [Preparação SAP](docs/ambiente-sap.md)
 - [Entrevista](docs/entrevista.md)
 - [Matriz de rastreabilidade e evidências](docs/rastreabilidade.md)
+- [Auditoria técnica](docs/auditoria-tecnica.md)
 
 ## Aviso
 Projeto independente de portfólio; não afiliado à SAP ou a empregadores. Nenhuma experiência profissional ABAP é reivindicada por este repositório.
