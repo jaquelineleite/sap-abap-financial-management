@@ -40,7 +40,9 @@ CLASS zcl_fin_conta_servico IMPLEMENTATION.
         cliente_invalido = 4
         OTHERS = 5.
 
-    CASE sy-subrc.
+    DATA(lv_subrc) = sy-subrc.
+
+    CASE lv_subrc.
       WHEN 0.
         rs_resultado-codigo = gc_sucesso.
       WHEN 1.
@@ -59,4 +61,5 @@ CLASS zcl_fin_conta_servico IMPLEMENTATION.
       CLEAR rs_resultado-cliente_id.
     ENDIF.
   ENDMETHOD.
+
 ENDCLASS.
