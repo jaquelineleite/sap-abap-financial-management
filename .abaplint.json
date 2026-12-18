@@ -9,5 +9,12 @@
   },
   "rules": {
     "check_syntax": true
-  }
+  },
+  "dependencies": [
+    {
+      "url": "https://github.com/abaplint/deps",
+      "folder": "/deps",
+      "files": "/src/**/*.*"
+    }
+  ]
 }
