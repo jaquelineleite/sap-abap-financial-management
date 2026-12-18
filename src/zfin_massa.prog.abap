@@ -12,10 +12,11 @@ START-OF-SELECTION.
                          ( mandt = sy-mandt cliente_id = 'TESTC00002' status = 'I' ) ).
   lt_contas = VALUE #( ( mandt = sy-mandt conta_id = 'TESTA00001' cliente_id = 'TESTC00001' status = 'A' )
                        ( mandt = sy-mandt conta_id = 'TESTA00002' cliente_id = 'TESTC00001' status = 'A' )
-                       ( mandt = sy-mandt conta_id = 'TESTA00003' cliente_id = 'TESTC00002' status = 'I' ) ).
+                       ( mandt = sy-mandt conta_id = 'TESTA00003' cliente_id = 'TESTC00002' status = 'I' )
+                       ( mandt = sy-mandt conta_id = 'TESTA00004' cliente_id = 'TESTC00002' status = 'A' ) ).
 
   IF p_grava = abap_false.
-    WRITE / 'Simulacao: 2 clientes e 3 contas; nenhuma gravacao'.
+    WRITE / 'Simulacao: 2 clientes e 4 contas; nenhuma gravacao'.
     RETURN.
   ENDIF.
 
