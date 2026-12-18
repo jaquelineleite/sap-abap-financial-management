@@ -30,7 +30,6 @@ START-OF-SELECTION.
       lo_alv->get_columns( )->set_optimize( abap_true ).
       lo_alv->get_display_settings( )->set_list_header( 'Contas ficticias' ).
       lo_alv->display( ).
-    CATCH cx_salv_msg INTO DATA(lx_salv).
-      DATA(lv_erro) = lx_salv->get_text( ).
-      WRITE / lv_erro.
+    CATCH cx_salv_msg.
+      WRITE / 'Falha na exibicao do relatorio'.
   ENDTRY.
