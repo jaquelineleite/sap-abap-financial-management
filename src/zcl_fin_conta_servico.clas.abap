@@ -42,20 +42,7 @@ CLASS zcl_fin_conta_servico IMPLEMENTATION.
 
     DATA(lv_subrc) = sy-subrc.
 
-    CASE lv_subrc.
-      WHEN 0.
-        rs_resultado-codigo = gc_sucesso.
-      WHEN 1.
-        rs_resultado-codigo = gc_conta_invalida.
-      WHEN 2.
-        rs_resultado-codigo = gc_conta_inexistente.
-      WHEN 3.
-        rs_resultado-codigo = gc_conta_inativa.
-      WHEN 4.
-        rs_resultado-codigo = gc_cliente_invalido.
-      WHEN OTHERS.
-        rs_resultado-codigo = gc_falha_desconhecida.
-    ENDCASE.
+    rs_resultado-codigo = zcl_fin_codigo_resultado=>obter( lv_subrc ).
 
     IF rs_resultado-codigo <> gc_sucesso.
       CLEAR rs_resultado-cliente_id.
