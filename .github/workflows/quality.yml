@@ -1,4 +1,4 @@
-name: Qualidade inicial
+name: Quality Gate ABAP
 
 on:
   pull_request:
@@ -24,6 +24,8 @@ jobs:
           done
           python3 -m json.tool .abaplint.json >/dev/null
           echo "Estrutura básica válida."
+      - name: Validar XML dos objetos ABAP
+        run: python3 scripts/validar_objetos.py
       - name: Análise estática ABAP (abaplint)
         shell: bash
         run: |
@@ -33,7 +35,7 @@ jobs:
               echo "src contém arquivos, mas nenhum código ABAP; revisar estrutura."
               exit 1
             fi
-            echo "::notice::Análise ABAP não aplicável: etapa inicial sem código-fonte."
-            exit 0
+            echo "Código ABAP obrigatório nesta etapa do projeto."
+            exit 1
           fi
           npx --yes @abaplint/cli@2.115.5 .abaplint.json
