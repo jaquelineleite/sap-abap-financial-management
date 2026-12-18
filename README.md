@@ -1,8 +1,8 @@
 # SAP ABAP Financial Management
 
-Laboratório educacional de desenvolvimento SAP ABAP aplicado à gestão financeira com **dados fictícios**, organizado em 20 Pull Requests incrementais.
+Laboratório educacional de desenvolvimento SAP ABAP aplicado à gestão financeira com **dados fictícios**, organizado em 20 etapas incrementais (numeração GitHub até #21 devido a um PR duplicado encerrado).
 
-> **Estado atual:** PR #01 prepara apenas a arquitetura, documentação e esteira inicial. Não há funcionalidades ABAP executáveis neste estágio, nem testes executados em SAP.
+> **Estado atual:** objetos ABAP versionados e análise estática aprovada até o PR #19. Não há execução confirmada em SAP. CDS e ATC permanecem documentais.
 
 ## Objetivo
 Praticar lógica ABAP, Open SQL, relatórios, ALV, Function Modules, BAPIs, Debug, ABAP OO, CDS Views e ABAP Unit, priorizando requisitos de uma oportunidade de desenvolvimento ABAP Júnior.
@@ -25,13 +25,14 @@ Praticar lógica ABAP, Open SQL, relatórios, ALV, Function Modules, BAPIs, Debu
 A pipeline deste estágio verifica arquivos e roda abaplint; **ela não substitui compilação, ATC ou ABAP Unit em ambiente SAP**. A compatibilidade entre ABAP clássico e ABAP Cloud será validada antes de desenvolver interfaces específicas.
 
 ## Próxima entrega
-**PR #02:** fundamentos de ABAP e primeiro programa, condicionados à escolha do ambiente.
+**Etapa final:** revisão de release e preparação da demonstração.
 
 ## Documentação
 - [Arquitetura](docs/arquitetura.md)
 - [Roadmap](docs/roadmap.md)
 - [Preparação SAP](docs/ambiente-sap.md)
 - [Entrevista](docs/entrevista.md)
+- [Matriz de rastreabilidade e evidências](docs/rastreabilidade.md)
 
 ## Aviso
 Projeto independente de portfólio; não afiliado à SAP ou a empregadores. Nenhuma experiência profissional ABAP é reivindicada por este repositório.
