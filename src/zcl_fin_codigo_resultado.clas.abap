@@ -4,9 +4,11 @@ CLASS zcl_fin_codigo_resultado DEFINITION
   CREATE PUBLIC.
 
   PUBLIC SECTION.
+    TYPES ty_codigo TYPE c LENGTH 1.
+
     CLASS-METHODS obter
       IMPORTING iv_subrc TYPE sy-subrc
-      RETURNING VALUE(rv_codigo) TYPE c LENGTH 1.
+      RETURNING VALUE(rv_codigo) TYPE ty_codigo.
 
 ENDCLASS.
 
